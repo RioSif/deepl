@@ -1,0 +1,4 @@
+.env
+storage/uploads/*
+storage/translated/*
+app/templates/index_*.html

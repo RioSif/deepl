@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>DeepL API Document Translator</title>
+  <link rel="stylesheet" href="/assets/style.css?v={{ style_version }}">
+</head>
+<body>
+  <div class="layout">
+    {% if result and result.download_url %}
+    <!-- Result view -->
+    <div class="container">
+      <h1>Translation Complete</h1>
+      <p><strong>Document:</strong> {{ result.document_name }}</p>
+      <p><strong>Characters used:</strong> {{ result.character_count }}</p>
+      <p><strong>Character status:</strong> {{ result.character_count }}/{{ usage.character_limit }}</p>
+      <a class="download" href="{{ result.download_url }}">Download translated file</a>
+      <br><br>
+      <a class="new-translation" href="/"><span class="icon">↺</span> New Translation</a>
+    </div>
+    {% else %}
+    <!-- Upload form view -->
+    <div class="container">
+      <img src="/assets/deepl.png" alt="DeepL Logo" class="logo">
+      <h1>API Document Translator</h1>
+      <form id="uploadForm">
+        <div class="drop-zone" id="dropZone">
+          Drag & Drop your file here<br>or click to select
+          <input type="file" name="document" id="fileInput" hidden required>
+        </div>
+        <select name="target_lang" id="langSelect">
+          <option value="EL" selected>Greek (default)</option>
+          <option value="DE">German</option>
+          <option value="FR">French</option>
+          <option value="ES">Spanish</option>
+          <option value="IT">Italian</option>
+          <option value="EN-GB">English (UK)</option>
+          <option value="EN-US">English (US)</option>
+        </select>
+        <div class="output-options">
+          <h2>Output Format</h2>
+          <label>
+            <input type="radio" name="output_format" value="pdf" checked>
+            <img src="/assets/pdf.png" alt="PDF icon"> PDF
+          </label>
+          <label>
+            <input type="radio" name="output_format" value="docx">
+            <img src="/assets/doc.png" alt="DOCX icon"> DOCX
+          </label>
+        </div>
+        <button type="submit">Translate</button>
+      </form>
+      <div id="status"></div>
+    </div>
+    {% endif %}
+
+    <!-- Sidebar always visible -->
+    <div class="sidebar">
+      <h2>Usage Info</h2>
+      <div class="usage">
+        {% if usage %}
+          <p>Characters used: {{ usage.character_count }}</p>
+          <p>Character limit: {{ usage.character_limit }}</p>
+          <p>Documents used: {{ usage.document_count }}</p>
+          <p>Document limit: {{ usage.document_limit }}</p>
+        {% else %}
+          <p>Usage data not available.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <script src="/assets/script.js?v={{ script_version }}"></script>
+</body>
+</html>

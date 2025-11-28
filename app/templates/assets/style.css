@@ -1,0 +1,136 @@
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f5f7fa;
+  display: flex;
+  justify-content: center;
+  align-items: center;   /* Center vertically */
+  height: 100vh;
+  margin: 0;
+}
+
+.layout {
+  display: flex;
+  gap: 30px;
+  width: 100%;
+  max-width: 900px;
+}
+
+.container {
+  flex: 1.5;
+  background: #fff;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  text-align: center;
+  width: 400px;
+  height: 500px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.sidebar {
+  flex: 1;
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+h1 { color: #2c3e50; margin-bottom: 20px; }
+h2 { color: #2c3e50; font-size: 18px; margin-bottom: 15px; }
+
+.drop-zone {
+  border: 2px dashed #4a90e2;
+  border-radius: 8px;
+  padding: 30px;
+  cursor: pointer;
+  color: #4a90e2;
+  margin-bottom: 20px;
+  transition: background 0.3s;
+}
+.drop-zone.dragover { background: #eaf3ff; }
+
+select, button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+button {
+  background: #4a90e2;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+button:hover { background: #357ab8; }
+
+/* Fade animation for translating button */
+@keyframes fadeInOut {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+  100% { opacity: 1; }
+}
+button.translating {
+  animation: fadeInOut 2s infinite;
+}
+
+.status { margin-top: 20px; font-size: 15px; color: #333; }
+
+a.download {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 20px;
+  background: #4a90e2;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: background 0.3s;
+}
+a.download:hover { background: #357ab8; }
+
+a.new-translation {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 20px;
+  background: #e0e0e0;
+  color: #333;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: background 0.3s;
+  font-weight: 500;
+}
+a.new-translation:hover { background: #cfcfcf; }
+a.new-translation .icon {
+  margin-right: 8px;
+  font-weight: bold;
+}
+
+.usage { font-size: 14px; color: #555; margin-bottom: 20px; }
+
+.output-options { text-align: center; margin-top: 20px; }
+.output-options label {
+  display: inline-block;
+  margin: 0 20px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.output-options img {
+  width: 48px;
+  height: 48px;
+  vertical-align: middle;
+  margin-right: 8px;
+  margin-bottom: 16px;
+}
+
+.logo {
+  display: block;
+  margin: 0 auto 20px;
+  width: 160px;
+  height: auto;
+}
